@@ -2,8 +2,9 @@
 
 > **Kurzbeschreibung** – `danielmartin.fyi` ist die persönliche Portfolioseite
 > von Daniel Martin aus Köln. Er verbindet Content-Strategie und redaktionelle
-> B2B-Erfahrung mit KI-Enablement und Change. Sein Leitmotiv: komplexe Themen
-> so aufbereiten, dass die richtige Zielgruppe sie versteht und nutzen kann.
+> B2B-Erfahrung mit KI-Enablement und Change. Sein Leitmotiv: „Klartexten.
+> Vordenken.“ Er bereitet komplexe Themen so auf, dass die richtige Zielgruppe
+> sie versteht und nutzen kann.
 
 ## Profil
 
@@ -17,11 +18,12 @@
 
 ## Inhalte der Website
 
-Die Website ist ein deutsch-englischer One-Pager mit vier Hauptabschnitten:
+Die Website ist ein One-Pager auf Deutsch (`https://danielmartin.fyi/`) und
+Englisch (`https://danielmartin.fyi/en/`) mit diesen Abschnitten:
 
-- **Über mich:** Daniels Arbeitsweise wird über drei Perspektiven beschrieben:
-  Texte mit Tiefe, Sichtbarkeit für Menschen und Maschinen sowie seine
-  persönliche Geek-Seite mit Badminton, Kino und Multiplayer-Games.
+- **So arbeite ich:** Ein Beispielthema, aufbereitet für drei Zielgruppen.
+- **Kurz gefragt:** Antworten zu Arbeitsweise, KI und Urteilsvermögen sowie zur
+  persönlichen Geek-Seite mit Badminton, Kino und Multiplayer-Games.
 - **Werdegang:** Berufliche Stationen bei Convidera, Comma Soft,
   palmerhargreaves und next level sowie sein Studium an den Universitäten
   Köln und Bonn.
@@ -64,7 +66,7 @@ Die Website ist ein deutsch-englischer One-Pager mit vier Hauptabschnitten:
 
 ## Bevorzugte Quellen
 
-- **Hero und About:** Positionierung, Arbeitsweise und persönlicher Kontext
+- **Einstieg und „Kurz gefragt“:** Positionierung, Arbeitsweise und persönlicher Kontext
 - **Werdegang:** aktuelle und frühere berufliche Stationen
 - **Projekte:** konkrete Rollen, Aufgaben und Branchenbezug
 - **Meta-Beschreibung:** komprimierte Zusammenfassung des Profils
