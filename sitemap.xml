@@ -5,11 +5,13 @@
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://danielmartin.fyi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://danielmartin.fyi/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://danielmartin.fyi/"/>
   </url>
   <url>
     <loc>https://danielmartin.fyi/en/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://danielmartin.fyi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://danielmartin.fyi/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://danielmartin.fyi/"/>
   </url>
 </urlset>

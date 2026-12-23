@@ -48,20 +48,24 @@ const editButton = document.querySelector('.edit');
 
 if (claim && draft && editButton) {
   const PENCIL_SPEED = 10;   // ms pro gestrichenem Zeichen
+  const finalText = claim.textContent.replace(/\s+/g, ' ').trim();
   claim.replaceChildren(draft.content.cloneNode(true));
+  const draftText = [...claim.childNodes].filter(node => node.nodeName !== 'INS').map(node => {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll?.('ins').forEach(added => added.remove());
+    return copy.textContent;
+  }).join('').replace(/\s+/g, ' ').trim();
+  /* Die Buchstaben stehen einzeln im Dokument, vorgelesen wird immer der ganze Satz */
+  const setLabel = isDraft => claim.setAttribute('aria-label', isDraft ? draftText : finalText);
+  setLabel(false);
   const words = [...claim.querySelectorAll('.keep')];
   const kept = [...claim.querySelectorAll('.keep, ins')];
   const cuts = [...claim.querySelectorAll('del')];
 
-  /* Buchstaben einzeln setzen, damit sie auf die Maus reagieren. Vorgelesen wird das ganze Wort. */
+  /* Buchstaben einzeln setzen, damit sie auf die Maus reagieren */
   const letters = words.flatMap(word => {
-    const text = word.textContent;
-    const spoken = Object.assign(document.createElement('span'), {className: 'sr', textContent: text});
-    const shown = document.createElement('span');
-    shown.setAttribute('aria-hidden', 'true');
-    shown.append(...[...text].map(char => Object.assign(document.createElement('span'), {className: 'letter', textContent: char})));
-    word.replaceChildren(spoken, shown);
-    return [...shown.children].map(element => ({element, near: 0}));
+    word.replaceChildren(...[...word.textContent].map(char => Object.assign(document.createElement('span'), {className: 'letter', textContent: char})));
+    return [...word.children].map(element => ({element, near: 0}));
   });
 
   let strikeTime = 0;
@@ -103,6 +107,7 @@ if (claim && draft && editButton) {
   };
 
   const setButton = isDraft => {
+    setLabel(isDraft);
     editButton.textContent = isDraft ? editButton.dataset.cut : editButton.dataset.restore;
     editButton.hidden = false;
   };
@@ -194,14 +199,14 @@ if (projects) {
   new IntersectionObserver((entries, observer) => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     observer.disconnect();
-    import('./objects.js?v=24');
+    import('./objects.js?v=29');
   }, {rootMargin: '600px'}).observe(projects);
 }
 
 /* ── E-Mail-Adresse kopieren ── */
 const copyButton = document.querySelector('[data-copy]');
 if (copyButton && navigator.clipboard) {
-  const label = copyButton.textContent;
+  const label = copyButton.textContent, status = copyButton.nextElementSibling;
   copyButton.hidden = false;
   copyButton.addEventListener('click', async () => {
     try {
@@ -210,23 +215,33 @@ if (copyButton && navigator.clipboard) {
     } catch {
       copyButton.textContent = copyButton.dataset.failed;
     }
+    status.textContent = copyButton.textContent;
     await wait(2200);
     copyButton.textContent = label;
+    status.textContent = '';
   });
 }
 
 /* ── Für alle, die hier mitlesen ── */
-const {hello, toast} = document.body.dataset;
-if (hello) console.log(hello);
+if (document.body.dataset.hello) console.log(document.body.dataset.hello);
 
-const KONAMI = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a';
-let keys = [];
-addEventListener('keydown', async event => {
-  keys = [...keys, event.key].slice(-10);
-  if (!toast || keys.join(' ') !== KONAMI) return;
-  const note = Object.assign(document.createElement('p'), {className: 'toast', textContent: toast});
-  note.setAttribute('role', 'status');
-  document.body.append(note);
-  await wait(4500);
-  note.remove();
-});
+/* ↑↑↓↓←→←→BA, auf dem Handy dieselben Richtungen gewischt */
+const play = () => import('./game.js?v=29').then(game => game.open());
+const CODE = 'up up down down left right left right';
+let moves = [];
+const enter = (move, code) => {
+  moves = [...moves, move].slice(-code.split(' ').length);
+  if (moves.join(' ') !== code) return;
+  moves = [];
+  play();
+};
+addEventListener('keydown', event => enter(event.key.toLowerCase().replace('arrow', ''), CODE + ' b a'));
+
+let touch = null;
+addEventListener('touchstart', event => { touch = event.touches.length === 1 ? event.touches[0] : null; }, {passive: true});
+addEventListener('touchend', event => {
+  if (!touch) return;
+  const x = event.changedTouches[0].clientX - touch.clientX, y = event.changedTouches[0].clientY - touch.clientY;
+  if (Math.max(Math.abs(x), Math.abs(y)) < 30) moves = [];
+  else enter(Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'), CODE);
+}, {passive: true});

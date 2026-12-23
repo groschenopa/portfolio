@@ -51,12 +51,12 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=28">
+<link rel="stylesheet" href="/css/style.css?v=29">
 <script>try{const t=localStorage.getItem('dm-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}
 if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('will-edit')</script>
-<script type="module" src="/js/main.js?v=28"></script>
+<script type="module" src="/js/main.js?v=29"></script>
 </head>
-<body data-hello="Moin. Du liest den Quelltext? Dann verstehen wir uns vermutlich gut: hallo@danielmartin.fyi" data-toast="Gut, wir können uns gerne auch erstmal über 🎮 und 📽️ unterhalten… ;-)">
+<body data-hello="Moin. Du liest den Quelltext? Dann verstehen wir uns vermutlich gut: hallo@danielmartin.fyi. PS: Hier funktioniert noch ein sehr alter Cheat-Code.">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="page head">
@@ -72,7 +72,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
   </button>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <div class="page hero">
     <h1 class="claim">Klartexten. <br>Vordenken.</h1>
     <template id="draft"><span class="word"><span class="keep">Klartexten</span><ins>.</ins></span> <del>ist im Rahmen ganzheitlicher Transformationsprozesse mindestens ebenso erfolgskritisch wie nachhaltiges, KI-&NoBreak;getriebenes und entlang der gesamten Customer Journey skalierbares</del> <br><span class="keep">Vordenken.</span></template>
@@ -100,7 +100,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
         <div class="prose">
           <h3>Corporate-Magazin „Reisebericht“</h3>
           <p>Der „Reisebericht“ von Comma Soft bringt Entscheider:innen Themen wie KI-&NoBreak;Agenten und digitale Souveränität näher. Ich habe die Redaktion geleitet und einen KI-&NoBreak;Workflow aufgesetzt: mehr Tempo, gleiche redaktionelle Tiefe.</p>
-          <p><a href="https://comma-soft.com/humboldt-gruppe/reisebericht-04/">Reisebericht ansehen</a></p>
+          <p><a hreflang="de" href="https://comma-soft.com/humboldt-gruppe/reisebericht-04/">Reisebericht ansehen</a></p>
         </div>
       </article>
       <article class="row" id="case3">
@@ -108,7 +108,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
         <div class="prose">
           <h3>Agiler Change bei palmerhargreaves</h3>
           <p>palmerhargreaves ist eine B2B-Agentur mit Kunden aus Telko, Big Four, Automotive und Life Science. Ich habe den Wandel begleitet und kommuniziert: agilere Zusammenarbeit und KI-&NoBreak;Enablement, im eigenen Team wie für Kunden.</p>
-          <p><a href="https://www.palmerhargreaves.com/de/">Zur Agentur</a></p>
+          <p><a hreflang="de" href="https://www.palmerhargreaves.com/de/">Zur Agentur</a></p>
         </div>
       </article>
       <article class="row" id="case4">
@@ -161,7 +161,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
       </details>
       <details name="questions">
         <summary>Braucht es dich dann überhaupt noch?</summary>
-        <p>Gute Frage! Text erzeugen kann inzwischen fast jedes Tool. Was davon stimmt, was wichtig ist und was wegkann, muss aber weiterhin jemand entscheiden. Dieses Urteilsvermögen ist für mich <i>die</i> Kernkompetenz im KI-&NoBreak;Zeitalter, und das Durchdringen, Abwägen und Auf-den-Punkt-Bringen übe ich schon ein paar Jahre länger, als es ChatGPT gibt.</p>
+        <p>Gute Frage! Text erzeugen kann inzwischen fast jedes Tool. Was davon stimmt, was wichtig ist und was wegkann, muss aber weiterhin jemand entscheiden. Dieses Urteilsvermögen ist für mich <em>die</em> Kernkompetenz im KI-&NoBreak;Zeitalter, und das Durchdringen, Abwägen und Auf-den-Punkt-Bringen übe ich schon ein paar Jahre länger, als es ChatGPT gibt.</p>
       </details>
       <details name="questions">
         <summary>Und abseits der Arbeit?</summary>
@@ -172,7 +172,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
 
   <section class="page section" id="career">
     <h2 class="title">Werdegang</h2>
-    <ol class="jobs">
+    <ol class="jobs" role="list">
       <li class="row"><span class="org">Convidera, Köln</span><span class="role">AI Content Marketing Lead <span class="years">seit 2026</span></span></li>
       <li class="row"><span class="org">Comma Soft, Bonn</span><span class="role">Senior Redakteur, Content &amp; Kampagnen <span class="years">2025–26</span></span></li>
       <li class="row"><span class="org">palmerhargreaves, Köln</span><span class="role">Editor, später Senior Editor <span class="years">2019–25</span></span></li>
@@ -180,7 +180,6 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
       <li class="row"><span class="org">Uni Köln &amp; Bonn</span><span class="role">B.A. Medienkulturwissenschaft, M.A. Medienwissenschaft <span class="years">2011–18</span></span></li>
     </ol>
   </section>
-</main>
 
 <div class="close">
   <section class="page row contact" id="contact">
@@ -190,12 +189,15 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
       <p><a class="mail" href="mailto:hallo@danielmartin.fyi?subject=Anfrage%20%C3%BCber%20danielmartin.fyi">hallo@danielmartin.fyi</a></p>
       <p class="links">
         <a href="https://www.linkedin.com/in/daniel-nicht-martin/">LinkedIn</a>
-        <button type="button" hidden data-copy="hallo@danielmartin.fyi" data-done="Adresse kopiert" data-failed="Kopieren nicht möglich" aria-live="polite">Adresse kopieren</button>
+        <button type="button" hidden data-copy="hallo@danielmartin.fyi" data-done="Adresse kopiert" data-failed="Kopieren nicht möglich">Adresse kopieren</button> <span class="sr" role="status"></span>
       </p>
     </div>
   </section>
+</div>
+</main>
 
-  <footer class="page foot">
+<footer class="close">
+  <div class="page foot">
     <p class="bar"><span>© 2026 Daniel Martin</span><span>Gebaut mit HTML, CSS &amp; etwas KI. Ohne Cookies und Tracking.</span></p>
     <details>
       <summary>Impressum &amp; Datenschutz</summary>
@@ -215,7 +217,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)docum
         E-Mails an Adressen dieser Domain (z. B. <a href="mailto:hallo@danielmartin.fyi">hallo@danielmartin.fyi</a>) werden direkt von mailbox.org (Heinlein Support GmbH, Berlin) empfangen und verwaltet. Eine Übermittlung in Drittstaaten findet dabei nicht statt. Rechtsgrundlage ist das berechtigte Interesse an einer zuverlässigen und spamfreien Kontaktmöglichkeit gemäß Art. 6 Abs. 1 S. 1 lit. f DSGVO.</p>
       </div>
     </details>
-  </footer>
-</div>
+  </div>
+</footer>
 </body>
 </html>

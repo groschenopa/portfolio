@@ -211,7 +211,8 @@ function step(now) {
     const goal = view.active ? 1 : 0;
     view.speed = (view.speed + (goal - view.open) * 60 * dt) * exp(-12 * dt);
     view.open += view.speed * dt;
-    if (view.active) view.turn += dt * .22;
+    if (view.active) view.spin = Math.max(0, view.spin - dt);
+    if (view.active) view.turn += dt * .22 * min(1, view.spin);
 
     const box = view.canvas.getBoundingClientRect();
     const scrolled = (box.top + box.height / 2) / innerHeight - .5;
@@ -219,7 +220,7 @@ function step(now) {
     view.yaw = mix(view.yaw ?? yaw, yaw, 1 - exp(-7 * dt));
     view.pitch = mix(view.pitch, pitch, 1 - exp(-7 * dt));
     draw(view);
-    moving ||= view.active || Math.abs(view.speed) > .002 || Math.abs(goal - view.open) > .002 || Math.abs(yaw - view.yaw) > .002 || Math.abs(pitch - view.pitch) > .002;
+    moving ||= (view.active && view.spin > 0) || Math.abs(view.speed) > .002 || Math.abs(goal - view.open) > .002 || Math.abs(yaw - view.yaw) > .002 || Math.abs(pitch - view.pitch) > .002;
   }
   frame = moving ? requestAnimationFrame(step) : 0;
 }
@@ -230,7 +231,8 @@ new ResizeObserver(() => views.forEach(draw)).observe(document.body);
 addEventListener('themechange', redraw);
 
 if (!still) {
-  const setActive = (view, on) => { view.active = on; wake(); };
+  /* Aktive Objekte drehen sich 4 Sekunden und ruhen dann (WCAG 2.2.2) */
+  const setActive = (view, on) => { if (on && !view.active) view.spin = 4; view.active = on; wake(); };
   const seen = new IntersectionObserver(entries => {
     for (const entry of entries) views.find(v => v.canvas === entry.target).visible = entry.isIntersecting;
     wake();

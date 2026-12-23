@@ -41,7 +41,7 @@ html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100
 body{
   margin:0; background:var(--paper); color:var(--ink);
   font:400 var(--size-text)/1.55 var(--font);
-  -webkit-font-smoothing:antialiased;
+  -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
 }
 h1, h2, h3, p, ul, ol, dl, dd, figure{margin:0; padding:0}
 ul, ol{list-style:none}
@@ -131,7 +131,7 @@ section{scroll-margin-top:24px}
 .projects h3{font-size:var(--size-lead); line-height:1.2; letter-spacing:-.012em}
 
 /* Klartext-Regler: je klarer der Text, desto breiter die Schrift */
-.levels{display:grid; gap:30px}
+.levels{display:grid; grid-template-columns:minmax(0, 1fr); gap:30px}
 .level{font-size:clamp(1.4rem, 2.5vw, 2.2rem); line-height:1.25; letter-spacing:-.015em; font-weight:560}
 .level b{display:block; font-size:var(--size-text); letter-spacing:0}
 .levels .control{display:none}
@@ -145,15 +145,15 @@ section{scroll-margin-top:24px}
 .levels.is-live .control{display:block}
 .level:nth-child(1){font-stretch:75%} .level:nth-child(2){font-stretch:94%} .level:nth-child(3){font-stretch:114%}
 .levels input{
-  appearance:none; display:block; width:100%; height:44px; margin:0; cursor:pointer; --line:color-mix(in srgb, var(--ink) 20%, transparent);
+  appearance:none; display:block; width:100%; height:44px; margin:0; cursor:pointer; --line:color-mix(in srgb, var(--ink) 52%, var(--paper));
   background:linear-gradient(to right, var(--blue) var(--fill, 0%), var(--line) 0) center / 100% 6px no-repeat;
 }
 .levels input::-webkit-slider-thumb{appearance:none; width:26px; height:26px; border:0; border-radius:50%; background:var(--blue)}
 .levels input::-moz-range-thumb{width:26px; height:26px; border:0; border-radius:50%; background:var(--blue)}
 .ticks{display:grid; grid-template-columns:1fr auto 1fr; margin-top:4px; color:var(--ink-soft)}
-.ticks button{padding:8px 0; justify-self:start; white-space:nowrap} .ticks button:nth-child(3){justify-self:end}
+.ticks button{padding:8px 0; justify-self:start; text-align:left} .ticks button:nth-child(3){justify-self:end; text-align:right}
 .ticks [aria-pressed="true"]{color:var(--ink); font-weight:700}
-@media (max-width:480px){.ticks{grid-template-columns:auto auto auto; justify-content:space-between; font-size:.84rem}}
+@media (max-width:480px){.ticks{grid-template-columns:auto auto auto; column-gap:10px; justify-content:space-between; font-size:.84rem}}
 
 /* Fragen */
 .questions{display:grid; row-gap:10px; interpolate-size:allow-keywords}
@@ -177,9 +177,12 @@ section{scroll-margin-top:24px}
 .jobs .years{white-space:nowrap; color:var(--ink-soft); font-variant-numeric:tabular-nums}
 
 /* Kontakt und Fuß auf Marineblau */
-.close{margin-top:var(--section); background:var(--navy); color:#EDF0FA; --blue:#A8BCFF; --ink-soft:#B4BDDB}
+main > .close{margin-top:var(--section)}
+main:focus{outline:none}
+footer.close{margin-top:-1px}
+.close{background:var(--navy); color:#EDF0FA; --blue:#A8BCFF; --ink-soft:#B4BDDB}
 .contact{padding-block:clamp(72px, 9vw, 136px) clamp(64px, 7vw, 104px)}
-.mail{display:inline-block; font-size:clamp(1.55rem, 3.3vw, 2.9rem); font-weight:700; letter-spacing:-.02em; line-height:1.2}
+.mail{display:inline-block; max-width:100%; font-size:clamp(1.3rem, .55rem + 3.5vw, 2.9rem); font-weight:700; letter-spacing:-.02em; line-height:1.2}
 .contact .links{display:flex; flex-wrap:wrap; gap:8px 28px}
 .contact button{color:var(--blue); text-decoration:underline; text-decoration-thickness:.07em; text-underline-offset:.18em}
 
@@ -189,21 +192,22 @@ section{scroll-margin-top:24px}
 .foot .legal{max-width:44em; padding-top:18px; color:#EDF0FA}
 .foot .legal > * + *{margin-top:1em}
 
-.toast{
-  position:fixed; left:50%; bottom:28px; translate:-50% 0; width:max-content; max-width:calc(100vw - 40px);
-  padding:14px 20px; background:var(--ink); color:var(--paper);
-}
-
 @media (max-width:760px){
-  .row{grid-template-columns:1fr; row-gap:28px}
+  .row{grid-template-columns:minmax(0, 1fr); row-gap:28px}
   .head{gap:2px 18px}
-  .head nav{order:1; width:100%; gap:22px}
+  .head nav{order:1; width:100%; flex-wrap:wrap; gap:2px 22px}
   .hero{padding-top:36px}
   .claim{font-size:14.4vw}
   :lang(en) .claim{font-size:11.4vw}
   .claim.is-draft, :lang(en) .claim.is-draft{font-size:clamp(1.25rem, 6.3vw, 2.7rem)}
   .projects .row{row-gap:10px}
   .jobs .row{row-gap:0}
+  .jobs .role{hyphens:auto; overflow-wrap:anywhere}
+}
+
+@media (forced-colors:active){
+  .levels input{forced-color-adjust:none; --blue:Highlight; --line:GrayText}
+  .claim ins{color:CanvasText}
 }
 
 @media (prefers-reduced-motion:reduce){
